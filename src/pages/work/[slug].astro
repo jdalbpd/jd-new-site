@@ -79,7 +79,7 @@ const ogImage = project.overlay.cover.kind === 'image' ? project.overlay.cover.s
           {displayTags(project.tags).length > 0 && (
             <div>
               <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-subtle-foreground">Topics</p>
-              <ul class="mt-3 flex flex-wrap gap-2">{displayTags(project.tags).map((t) => <li class="chip capitalize">{t}</li>)}</ul>
+              <ul class="mt-3 flex flex-wrap gap-2">{displayTags(project.tags).map((t) => <li class="chip">{t}</li>)}</ul>
             </div>
           )}
         </div>

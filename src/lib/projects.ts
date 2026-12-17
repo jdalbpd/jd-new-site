@@ -74,5 +74,17 @@ function stripEmpty(data: Record<string, unknown>) {
   );
 }
 
+const acronyms = new Set(['ux', 'ui', 'ai', 'b2b', 'b2b2c', 'b2c', 'kyc', 'gdpr', 'shadcn']);
+
+/** "regulated-ux" -> "Regulated UX", "shadcn-ui" -> "shadcn/ui" */
 export const displayTags = (tags: string[]) =>
-  tags.filter((t) => t !== 'client-work' && t !== 'concept-project').map((t) => t.replaceAll('-', ' '));
+  tags
+    .filter((t) => t !== 'client-work' && t !== 'concept-project')
+    .map((t) =>
+      t === 'shadcn-ui'
+        ? 'shadcn/ui'
+        : t
+            .split('-')
+            .map((w, i) => (acronyms.has(w) ? w.toUpperCase() : i === 0 ? w[0].toUpperCase() + w.slice(1) : w))
+            .join(' '),
+    );

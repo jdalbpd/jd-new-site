@@ -20,7 +20,7 @@ export type Media =
 
 export type Cover =
   | { kind: 'image'; src: string; alt: string }
-  | { kind: 'screens'; frame: 'phone' | 'screen'; tone: 'ink' | 'paper'; items: { src: string; alt: string }[] }
+  | { kind: 'screens'; frame: 'phone' | 'screen'; tone: string; items: { src: string; alt: string }[] }
   | { kind: 'shot'; src: string; alt: string; tone: string }
   | { kind: 'placeholder'; label: string };
 
@@ -158,7 +158,7 @@ export const projects: Record<string, ProjectOverlay> = {
   '04-turismo-roma': {
     featured: 4,
     outcome: 'A state model that keeps system failures apart from verification results.',
-    cover: { kind: 'shot', src: '/images/turismo-roma/dashboard.png', alt: 'Agency panel listing verified tour guides grouped by status', tone: '#0b4fa8' },
+    cover: { kind: 'shot', src: '/images/turismo-roma/dashboard-it.png', alt: 'Director panel: certification status counts and guides grouped by status', tone: '#0b4fa8' },
     gallery: [
       {
         title: 'Every result has its own group',
@@ -185,7 +185,27 @@ export const projects: Record<string, ProjectOverlay> = {
   },
   '05-MyINPS': {
     outcome: 'Payment status and required actions moved to the top of the page.',
-    cover: { kind: 'placeholder', label: 'MyINPS Bacheca: new home layout' },
+    cover: { kind: 'shot', src: '/images/myinps/home.png', alt: 'Redesigned MyINPS home with the NASpI status card and the list of required actions', tone: '#0f2d6b' },
+    gallery: [
+      {
+        title: 'A status page, not a directory',
+        text: 'The first block after the greeting answers the question behind most contacts: the benefit status, the next payment and the weeks left. Right under it, one list merges INPS requests, deadlines and missing profile data, ordered by urgency.',
+        columns: 2,
+        items: [
+          { kind: 'image', src: '/images/myinps/home-top.png', alt: 'Home: NASpI card with next payment, then three required actions marked urgent, to do and suggested', frame: 'screen', caption: 'Home: status, then actions' },
+          { kind: 'image', src: '/images/myinps/payments.png', alt: 'Payment detail with the next expected payment and the payment history', frame: 'screen', caption: 'Payment detail' },
+        ],
+      },
+      {
+        title: 'One card, three states',
+        text: 'The NASpI card has variants for active, processing and suspended. Each one says what is happening, who has to act and what comes next. Red is kept for a payment that is really blocked.',
+        columns: 2,
+        items: [
+          { kind: 'image', src: '/images/myinps/card-processing.png', alt: 'Processing: the request is being checked, nothing to do, next update by 16 October', frame: 'plain', caption: 'Processing: nothing to do yet' },
+          { kind: 'image', src: '/images/myinps/card-suspended.png', alt: 'Suspended: payment blocked because the last payslip is missing, with a button to send it', frame: 'plain', caption: 'Suspended: the reason and one action' },
+        ],
+      },
+    ],
   },
   '06-Targhino': {
     featured: 5,
@@ -222,10 +242,76 @@ export const projects: Record<string, ProjectOverlay> = {
   },
   '08-soloist': {
     outcome: 'A conversational first check of the regime forfettario for freelancers.',
-    cover: { kind: 'placeholder', label: 'Soloist: conversational diagnosis' },
+    cover: {
+      kind: 'screens',
+      frame: 'phone',
+      tone: '#4b3fd1',
+      items: [
+        { src: '/images/soloist/question.png', alt: 'Question 2 of 3: expected revenue in the first year' },
+        { src: '/images/soloist/forfettario.png', alt: 'Result: regime forfettario and what is needed to open' },
+        { src: '/images/soloist/brief.png', alt: 'Brief ready to bring to an accountant' },
+      ],
+    },
+    gallery: [
+      {
+        title: 'Short questions, three diagnostic paths',
+        text: 'A first choice sends the person down one of three paths. Questions come one at a time with clear ranges and an honest way out, “Non lo so ancora”. Each path ends with its own output.',
+        items: [
+          { kind: 'image', src: '/images/soloist/question.png', alt: 'Revenue question with four ranges and a “not sure yet” option', frame: 'phone', caption: 'One question at a time' },
+          { kind: 'image', src: '/images/soloist/forfettario.png', alt: 'Regime forfettario result with the three things needed to open', frame: 'phone', caption: 'A result with next steps' },
+        ],
+      },
+      {
+        title: 'Escalation as a deliverable',
+        text: 'When a case needs an accountant, Soloist does not show an error. It prepares a brief to bring to the professional: the expected tax situation, structure options, questions to ask and a document checklist.',
+        columns: 2,
+        items: [
+          { kind: 'image', src: '/images/soloist/brief.png', alt: 'Brief for the accountant with its four parts and a download button', frame: 'phone', caption: 'The brief for the accountant' },
+          { kind: 'image', src: '/images/soloist/shot.png', alt: 'Soloist presentation: the app and the three starting options', frame: 'plain', caption: 'Dark system, no chat bubbles' },
+        ],
+      },
+    ],
   },
   '09-TraceQ': {
     outcome: 'Consent and clear limits designed in from the first screen.',
-    cover: { kind: 'placeholder', label: 'TraceQ: consent and result screens' },
+    cover: {
+      kind: 'screens',
+      frame: 'phone',
+      tone: '#2f5d3a',
+      items: [
+        { src: '/images/traceq/landing.png', alt: 'Landing: explore your patterns at your own pace, this is not a diagnosis' },
+        { src: '/images/traceq/question.png', alt: 'Question 1 of 10 with four answer options' },
+        { src: '/images/traceq/result.png', alt: 'Result: 7 out of 10 points, with no clinical label' },
+      ],
+    },
+    gallery: [
+      {
+        title: 'Consent before the first question',
+        text: 'The landing says up front that this is not a diagnosis. Consent for health-adjacent data is its own explicit step, following GDPR Article 9. The age step explains why it is asked and that it is not stored.',
+        items: [
+          { kind: 'image', src: '/images/traceq/landing.png', alt: 'Landing with the not-a-diagnosis statement', frame: 'phone', caption: 'Not a diagnosis, said first' },
+          { kind: 'image', src: '/images/traceq/consent.png', alt: 'Consent screen: data stays on the device, explicit checkbox', frame: 'phone', caption: 'Separate, explicit consent' },
+          { kind: 'image', src: '/images/traceq/age.png', alt: 'Age step with a note on the limits of the AQ-10', frame: 'phone', caption: 'Why the age is asked' },
+        ],
+      },
+      {
+        title: 'No right or wrong colors',
+        text: 'Some AQ-10 items are reverse-scored, so a traffic-light palette would mean “correct” on some questions and the opposite on others. Answers use one neutral selection style, built as a choice-item component with its own states, separate from Button.',
+        columns: 2,
+        items: [
+          { kind: 'image', src: '/images/traceq/question.png', alt: 'Question screen with one answer selected in neutral blue', frame: 'phone', caption: 'One selection color for every item' },
+          { kind: 'image', src: '/images/traceq/choice-item.png', alt: 'choice-item states: idle, hover, pressed, focused', frame: 'plain', caption: 'choice-item states' },
+        ],
+      },
+      {
+        title: 'A raw score, then the person decides',
+        text: 'The result is a raw score with no clinical interpretation, which keeps the tool outside EU MDR classification. Then the person chooses: save the result on the device, or discard it.',
+        columns: 2,
+        items: [
+          { kind: 'image', src: '/images/traceq/result.png', alt: 'Result: 7 out of 10 and a suggestion to talk to a professional', frame: 'phone', caption: 'Raw score, no label' },
+          { kind: 'image', src: '/images/traceq/data.png', alt: 'Save on this device or discard the result', frame: 'phone', caption: 'Save or discard' },
+        ],
+      },
+    ],
   },
 };

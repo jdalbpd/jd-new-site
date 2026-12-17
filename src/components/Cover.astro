@@ -41,8 +41,9 @@ const { cover, eager = false } = Astro.props;
   <div
     class:list={[
       'relative flex aspect-[2/1] items-start justify-center gap-[3%] overflow-hidden px-[6%] pt-[5%]',
-      cover.tone === 'ink' ? 'bg-[#1b2a4a]' : 'bg-stage',
+      cover.tone === 'paper' && 'bg-stage',
     ]}
+    style={cover.tone === 'paper' ? undefined : `background:${cover.tone === 'ink' ? '#1b2a4a' : cover.tone}`}
   >
     <div
       class="pointer-events-none absolute inset-0 opacity-40"
