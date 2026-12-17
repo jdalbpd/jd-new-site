@@ -1,0 +1,45 @@
+---
+// The large visual for a project card and the case study hero.
+import type { Cover } from '@/data/projects';
+import Placeholder from './Placeholder.astro';
+import Device from './Device.astro';
+import { asset } from '@/lib/site';
+
+interface Props {
+  cover: Cover;
+  eager?: boolean;
+}
+const { cover, eager = false } = Astro.props;
+---
+
+{cover.kind === 'image' && (
+  <img
+    src={asset(cover.src)}
+    alt={cover.alt}
+    loading={eager ? 'eager' : 'lazy'}
+    decoding="async"
+    class="block aspect-[2/1] w-full object-cover"
+  />
+)}
+
+{cover.kind === 'placeholder' && <Placeholder label={cover.label} ratio="2 / 1" class="rounded-none border-0" />}
+
+{cover.kind === 'screens' && (
+  <div
+    class:list={[
+      'relative flex aspect-[2/1] items-start justify-center gap-[3%] overflow-hidden px-[6%] pt-[5%]',
+      cover.tone === 'ink' ? 'bg-[#1b2a4a]' : 'bg-stage',
+    ]}
+  >
+    <div
+      class="pointer-events-none absolute inset-0 opacity-40"
+      style="background: radial-gradient(60% 80% at 50% 0%, rgb(255 255 255 / 0.18), transparent 70%)"
+      aria-hidden="true"
+    ></div>
+    {cover.items.map((item, i) => (
+      <div class="relative w-[28%]" style={`transform: translateY(${i === 1 ? '0' : '8%'})`}>
+        <Device src={item.src} alt={item.alt} frame={cover.frame} eager={eager} />
+      </div>
+    ))}
+  </div>
+)}

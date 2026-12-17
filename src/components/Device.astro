@@ -1,0 +1,52 @@
+---
+// Frames a screenshot: a phone shell for mobile screens, a light app window for web screens.
+import { readFileSync } from 'node:fs';
+import { asset } from '@/lib/site';
+
+/** Reads width and height from the PNG header, so the browser can reserve space before the image loads */
+function pngSize(path: string): { width?: number; height?: number } {
+  try {
+    const buf = readFileSync(`public${path}`);
+    return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
+  } catch {
+    return {};
+  }
+}
+
+interface Props {
+  src: string;
+  alt: string;
+  frame: 'phone' | 'screen' | 'plain';
+  crop?: boolean;
+  class?: string;
+  eager?: boolean;
+}
+const { src, alt, frame, crop = false, class: className = '', eager = false } = Astro.props;
+const loading = eager ? 'eager' : 'lazy';
+const { width, height } = pngSize(src);
+---
+
+{frame === 'phone' && (
+  <div class:list={['rounded-[2.4rem] border border-border-strong bg-[#05060a] p-[7px] shadow-[var(--shadow-card)]', className]}>
+    <div class="overflow-hidden rounded-[2rem]" style="aspect-ratio: 402 / 874">
+      <img src={asset(src)} alt={alt} width={width} height={height} loading={loading} decoding="async" class="block size-full object-cover object-top" />
+    </div>
+  </div>
+)}
+
+{frame === 'screen' && (
+  <div class:list={['overflow-hidden rounded-card border border-border-strong bg-white shadow-[var(--shadow-card)]', className]}>
+    <div class="flex h-7 items-center gap-1.5 border-b border-black/5 bg-[#f6f6f7] px-3" aria-hidden="true">
+      <span class="size-2.5 rounded-full bg-black/10"></span>
+      <span class="size-2.5 rounded-full bg-black/10"></span>
+      <span class="size-2.5 rounded-full bg-black/10"></span>
+    </div>
+    <div style={crop ? 'aspect-ratio: 576 / 730' : undefined} class="overflow-hidden">
+      <img src={asset(src)} alt={alt} width={width} height={height} loading={loading} decoding="async" class="block h-auto w-full object-cover object-top" style={crop ? 'height:100%' : undefined} />
+    </div>
+  </div>
+)}
+
+{frame === 'plain' && (
+  <img src={asset(src)} alt={alt} width={width} height={height} loading={loading} decoding="async" class:list={['block w-full rounded-card border border-border', className]} />
+)}

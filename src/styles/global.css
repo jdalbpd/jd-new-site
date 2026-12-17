@@ -1,0 +1,188 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/dm-sans';
+@import '@fontsource-variable/jetbrains-mono';
+@import './tokens/primitives.css';
+@import './tokens/scale.css';
+@import './tokens/semantics.css';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-subtle-foreground: var(--subtle-foreground);
+  --color-card: var(--card);
+  --color-card-raised: var(--card-raised);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent-text: var(--accent-text);
+  --color-accent-tint: var(--accent-tint);
+  --color-highlight: var(--highlight);
+  --color-ring: var(--ring);
+  --color-stage: var(--stage);
+  --color-stage-line: var(--stage-line);
+
+  --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'DM Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+
+  --radius-card: var(--radius);
+  --radius-panel: var(--radius-lg);
+}
+
+@layer base {
+  html {
+    background: var(--background);
+    color: var(--foreground);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+}
+
+@layer components {
+  .container-site {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: 20px;
+  }
+  @media (min-width: 768px) {
+    .container-site { padding-inline: 40px; }
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-text);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 20px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 15px;
+    transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: var(--primary); color: var(--primary-foreground); }
+  .btn-ghost { border: 1px solid var(--border-strong); color: var(--foreground); }
+  .btn-ghost:hover { border-color: var(--foreground); }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    font-size: 13px;
+    color: var(--muted-foreground);
+  }
+
+  /* Subtle grid used on placeholders and media stages */
+  .grid-pattern {
+    background-color: var(--stage);
+    background-image:
+      linear-gradient(var(--stage-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--stage-line) 1px, transparent 1px);
+    background-size: 32px 32px;
+    background-position: -1px -1px;
+  }
+}
+
+/* Long-form case study body rendered from the cases-studies Markdown */
+.prose-case {
+  color: var(--foreground);
+  font-size: 17px;
+  line-height: 1.7;
+}
+.prose-case > * + * { margin-top: 1.1em; }
+.prose-case h2 {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 3vw, 34px);
+  line-height: 1.15;
+  font-weight: 600;
+  margin-top: 2.6em;
+  scroll-margin-top: 110px;
+}
+.prose-case h3 {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  margin-top: 2em;
+  scroll-margin-top: 110px;
+}
+.prose-case h4 { font-weight: 700; margin-top: 1.6em; }
+.prose-case p, .prose-case li { color: var(--muted-foreground); }
+.prose-case strong { color: var(--foreground); font-weight: 600; }
+.prose-case a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+.prose-case ul { list-style: disc; padding-left: 1.3em; }
+.prose-case ol { list-style: decimal; padding-left: 1.3em; }
+.prose-case li + li { margin-top: 0.4em; }
+.prose-case code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--card-raised);
+  padding: 0.1em 0.4em;
+  border-radius: 6px;
+}
+.prose-case blockquote {
+  border-left: 3px solid var(--primary);
+  padding-left: 1em;
+  color: var(--foreground);
+}
+.prose-case .table-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); }
+.prose-case table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.prose-case th, .prose-case td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.prose-case th { font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted-foreground); background: var(--card); }
+.prose-case tr:last-child td { border-bottom: 0; }
+.prose-case .callout {
+  margin-top: 2.6em;
+  padding: 8px 28px 28px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--card);
+}
+.prose-case .callout > * + * { margin-top: 1em; }
+.prose-case .callout h2 { margin-top: 1em; }
+.prose-case .callout h3 { margin-top: 1.8em; }
+.prose-case img { border-radius: var(--radius); border: 1px solid var(--border); }
+
+/* Marquee */
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee-track { animation: marquee 60s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+/* Reveal on scroll (progressive: content is visible without JS) */
+.js [data-reveal] { opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.js [data-reveal].is-in { opacity: 1; transform: none; }

@@ -1,0 +1,109 @@
+---
+import Base from '@/layouts/Base.astro';
+import Placeholder from '@/components/Placeholder.astro';
+import { site, asset } from '@/lib/site';
+import { tools, languages } from '@/data/content';
+
+// TODO(JD): complete from the CV. Only roles confirmed so far are listed.
+const experience = [
+  {
+    period: '2026 – now',
+    role: 'Senior Product Designer, design system owner',
+    where: 'ItalyCasa (client)',
+    note: 'Design system, listing wizard, dashboards and the bulk upload redesign for a proptech platform.',
+  },
+  {
+    period: 'Earlier',
+    role: 'Add previous design roles',
+    where: 'From the CV',
+    note: 'Placeholder: this entry is waiting for the real history.',
+    placeholder: true,
+  },
+];
+---
+
+<Base title="About" description="About JD Albarrán, Senior Product Designer in Rome working on B2B, fintech and design systems.">
+  <section class="container-site pt-16 md:pt-24">
+    <div class="grid gap-12 md:grid-cols-[1.3fr_1fr] md:items-end">
+      <div>
+        <p class="eyebrow">About</p>
+        <h1 class="mt-4 font-display text-[44px] font-semibold leading-[1.02] tracking-tight md:text-7xl">
+          Hi, I’m JD.
+        </h1>
+        <p class="mt-6 max-w-xl text-xl leading-snug text-muted-foreground">
+          José David Albarrán. Senior Product Designer from Venezuela, living in Rome.
+        </p>
+      </div>
+      <Placeholder label="Portrait photo" ratio="4 / 5" class="max-w-sm" />
+    </div>
+  </section>
+
+  <section class="container-site mt-20">
+    <div class="grid gap-12 md:grid-cols-[1fr_1.5fr]">
+      <p class="eyebrow">What I do</p>
+      <div class="space-y-5 text-lg text-muted-foreground">
+        <p>
+          I design B2B and fintech products where the rules matter: who can see what, what happens when data is missing, which steps the law requires. Those are the parts I enjoy most.
+        </p>
+        <p>
+          I also build design systems, and I take them into the code. On my current client project I own the system from Figma variables to the tokens in the repository, and I write the rules that developers and AI coding agents follow.
+        </p>
+        <p>
+          My signature, jdalbpd, is my name and my job: JD, Albarrán, Product Designer.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-site mt-20">
+    <div class="grid gap-12 md:grid-cols-[1fr_1.5fr]">
+      <p class="eyebrow">Experience</p>
+      <ol class="divide-y divide-border border-y border-border">
+        {experience.map((e) => (
+          <li class:list={['grid gap-2 py-6 sm:grid-cols-[140px_1fr]', e.placeholder && 'opacity-60']}>
+            <p class="font-mono text-sm text-subtle-foreground">{e.period}</p>
+            <div>
+              <p class="font-medium">{e.role}</p>
+              <p class="text-muted-foreground">{e.where}</p>
+              <p class="mt-2 text-sm text-muted-foreground">{e.note}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="container-site mt-20">
+    <div class="grid gap-12 md:grid-cols-[1fr_1.5fr]">
+      <p class="eyebrow">Languages</p>
+      <ul class="grid gap-4 sm:grid-cols-3">
+        {languages.map((l) => (
+          <li class="rounded-card border border-border bg-card p-5">
+            <p class="font-display text-xl font-semibold">{l.name}</p>
+            <p class="text-sm text-muted-foreground">{l.level}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="container-site mt-20">
+    <div class="grid gap-12 md:grid-cols-[1fr_1.5fr]">
+      <p class="eyebrow">Tools</p>
+      <ul class="flex flex-wrap gap-2">{tools.map((t) => <li class="chip">{t}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="container-site mt-24">
+    <div class="flex flex-col items-start justify-between gap-6 rounded-panel border border-border bg-card p-8 md:flex-row md:items-center">
+      <div>
+        <p class="font-display text-2xl font-semibold">Want the full CV?</p>
+        <p class="mt-1 text-muted-foreground">Ask by email and I’ll send the latest version.</p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a href={`mailto:${site.email}?subject=CV%20request`} class="btn btn-primary">Request CV</a>
+        <a href={asset('/work/')} class="btn btn-ghost">See the work</a>
+      </div>
+    </div>
+  </section>
+</Base>

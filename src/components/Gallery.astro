@@ -1,0 +1,42 @@
+---
+// Visual sections of a case study: a short heading and text, then framed screens or placeholders.
+import type { GallerySection } from '@/data/projects';
+import Device from './Device.astro';
+import Placeholder from './Placeholder.astro';
+
+interface Props {
+  sections: GallerySection[];
+}
+const { sections } = Astro.props;
+const cols = (n: number) => (n >= 3 ? 'md:grid-cols-3' : n === 2 ? 'md:grid-cols-2' : '');
+---
+
+<div class="space-y-20">
+  {sections.map((section) => {
+    const phones = section.items.every((i) => i.kind === 'image' && i.frame === 'phone');
+    return (
+      <section data-reveal>
+        <div class="grid gap-4 md:grid-cols-[1fr_1.4fr] md:gap-12">
+          <h3 class="font-display text-2xl font-semibold tracking-tight md:text-3xl">{section.title}</h3>
+          <p class="text-lg text-muted-foreground">{section.text}</p>
+        </div>
+        <div class="mt-8 rounded-panel border border-border bg-card p-5 md:p-10">
+          <div class:list={['grid items-start gap-6 md:gap-8', cols(section.items.length), phones && 'mx-auto max-w-4xl']}>
+            {section.items.map((item) => (
+              <figure class={phones ? 'mx-auto w-full max-w-[300px]' : ''}>
+                {item.kind === 'image' ? (
+                  <Device src={item.src} alt={item.alt} frame={item.frame} crop={item.crop} />
+                ) : (
+                  <Placeholder label={item.label} ratio={item.ratio} />
+                )}
+                {item.kind === 'image' && item.caption && (
+                  <figcaption class="mt-3 text-center text-sm text-muted-foreground">{item.caption}</figcaption>
+                )}
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+  })}
+</div>

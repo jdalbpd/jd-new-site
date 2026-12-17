@@ -1,0 +1,24 @@
+---
+// Stands in for a project image until the real one is added. The label says what should go here.
+interface Props {
+  label: string;
+  ratio?: string;
+  class?: string;
+}
+const { label, ratio = '16 / 10', class: className = '' } = Astro.props;
+---
+
+<div
+  class:list={['grid-pattern relative flex items-center justify-center overflow-hidden rounded-card border border-dashed border-border-strong', className]}
+  style={`aspect-ratio: ${ratio}`}
+  role="img"
+  aria-label={`Image placeholder: ${label}`}
+>
+  <div class="flex max-w-[80%] flex-col items-center gap-3 text-center">
+    <svg class="size-7 text-subtle-foreground" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+      <rect x="3" y="4" width="18" height="16" rx="3" /><circle cx="9" cy="10" r="1.8" /><path d="M21 16l-5-5-9 9" />
+    </svg>
+    <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-subtle-foreground">Placeholder</span>
+    <span class="text-sm text-muted-foreground">{label}</span>
+  </div>
+</div>

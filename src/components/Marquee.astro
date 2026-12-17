@@ -1,0 +1,53 @@
+---
+// Moving strip of work under the hero. Duplicated once so the loop is seamless.
+import { asset } from '@/lib/site';
+
+type Tile =
+  | { kind: 'cover'; src: string; alt: string }
+  | { kind: 'phone'; src: string; alt: string; bg: string }
+  | { kind: 'screen'; src: string; alt: string; bg: string }
+  | { kind: 'placeholder'; label: string };
+
+const tiles: Tile[] = [
+  { kind: 'cover', src: '/images/nexia/cover.png', alt: 'NEXIA wallet screens' },
+  { kind: 'screen', src: '/images/busta-paga/detail.png', alt: 'Intérprete di Busta Paga, payslip detail', bg: '#1b2a4a' },
+  { kind: 'placeholder', label: 'ItalyCasa' },
+  { kind: 'phone', src: '/images/nexia/shared.png', alt: 'NEXIA, choose what to share', bg: '#141a33' },
+  { kind: 'screen', src: '/images/busta-paga/history.png', alt: 'Intérprete di Busta Paga, history', bg: '#e9ebf0' },
+  { kind: 'placeholder', label: 'Turismo Roma' },
+  { kind: 'phone', src: '/images/nexia/history.png', alt: 'NEXIA, verification history', bg: '#101423' },
+  { kind: 'placeholder', label: 'MyINPS' },
+];
+---
+
+<div class="marquee relative overflow-hidden py-2" aria-label="A selection of project screens">
+  <div class="marquee-track flex w-max gap-4">
+    {[0, 1].map((copy) => (
+      <ul class="flex gap-4" aria-hidden={copy === 1 ? 'true' : undefined}>
+        {tiles.map((t) => (
+          <li class="relative h-[220px] w-[320px] shrink-0 overflow-hidden rounded-card border border-border md:h-[260px] md:w-[380px]">
+            {t.kind === 'cover' && <img src={asset(t.src)} alt={copy ? '' : t.alt} class="size-full object-cover" loading="eager" />}
+            {t.kind === 'phone' && (
+              <div class="flex size-full justify-center pt-6" style={`background:${t.bg}`}>
+                <img src={asset(t.src)} alt={copy ? '' : t.alt} class="w-[46%] rounded-t-[1.4rem] border border-white/10 object-cover object-top" loading="eager" />
+              </div>
+            )}
+            {t.kind === 'screen' && (
+              <div class="flex size-full justify-center pt-6" style={`background:${t.bg}`}>
+                <img src={asset(t.src)} alt={copy ? '' : t.alt} class="w-[72%] rounded-t-xl object-cover object-top shadow-2xl" loading="eager" />
+              </div>
+            )}
+            {t.kind === 'placeholder' && (
+              <div class="grid-pattern flex size-full flex-col items-center justify-center gap-2">
+                <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-subtle-foreground">Placeholder</span>
+                <span class="font-display text-lg font-semibold text-muted-foreground">{t.label}</span>
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
+    ))}
+  </div>
+  <div class="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-background md:w-32" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-background md:w-32" aria-hidden="true"></div>
+</div>

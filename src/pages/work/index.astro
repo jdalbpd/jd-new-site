@@ -1,0 +1,62 @@
+---
+import Base from '@/layouts/Base.astro';
+import ProjectCard from '@/components/ProjectCard.astro';
+import { getProjects } from '@/lib/projects';
+
+const projects = await getProjects();
+// Featured first, in their Home order, then the rest
+const ordered = [
+  ...projects.filter((p) => p.overlay.featured).sort((a, b) => a.overlay.featured! - b.overlay.featured!),
+  ...projects.filter((p) => !p.overlay.featured),
+];
+const filters = [
+  { id: 'all', label: 'All' },
+  { id: 'client', label: 'Client work' },
+  { id: 'concept', label: 'Concept' },
+];
+---
+
+<Base title="Work" description="Case studies by JD Albarrán: client work and concept projects in proptech, digital identity, public services and personal finance.">
+  <section class="container-site pt-16 md:pt-24">
+    <p class="eyebrow">Work</p>
+    <h1 class="mt-4 max-w-3xl font-display text-[44px] font-semibold leading-[1.02] tracking-tight md:text-7xl">
+      Case studies
+    </h1>
+    <p class="mt-5 max-w-2xl text-lg text-muted-foreground">
+      Where a case study has numbers, it says whether they were measured, projected or are still a hypothesis. Client work is labelled as such. Everything else is a concept project.
+    </p>
+
+    <div class="mt-10 flex flex-wrap gap-2" role="group" aria-label="Filter projects">
+      {filters.map((f, i) => (
+        <button
+          type="button"
+          data-filter={f.id}
+          aria-pressed={i === 0 ? 'true' : 'false'}
+          class="min-h-11 rounded-full border border-border px-5 text-[15px] text-muted-foreground transition-colors hover:text-foreground aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:text-background"
+        >
+          {f.label}
+        </button>
+      ))}
+    </div>
+
+    <ul class="mt-8 grid gap-6 md:grid-cols-2">
+      {ordered.map((project) => (
+        <li data-kind={project.isClient ? 'client' : 'concept'}>
+          <ProjectCard project={project} size="compact" />
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const items = document.querySelectorAll<HTMLElement>('[data-kind]');
+  buttons.forEach((button) =>
+    button.addEventListener('click', () => {
+      const id = button.dataset.filter;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+      items.forEach((item) => (item.hidden = id !== 'all' && item.dataset.kind !== id));
+    }),
+  );
+</script>

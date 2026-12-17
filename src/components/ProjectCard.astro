@@ -1,0 +1,36 @@
+---
+import type { Project } from '@/lib/projects';
+import Cover from './Cover.astro';
+import { asset } from '@/lib/site';
+
+interface Props {
+  project: Project;
+  size?: 'large' | 'compact';
+}
+const { project, size = 'large' } = Astro.props;
+const kind = project.isClient ? 'Client work' : 'Concept';
+---
+
+<a
+  href={asset(project.href)}
+  class="group block overflow-hidden rounded-panel border border-border bg-card shadow-[var(--shadow-card)] transition-colors hover:border-border-strong"
+  data-reveal
+>
+  <div class="overflow-hidden">
+    <div class="transition-transform duration-700 ease-out group-hover:scale-[1.015]">
+      <Cover cover={project.overlay.cover} />
+    </div>
+  </div>
+  <div class:list={['flex flex-col gap-3 border-t border-border md:flex-row md:items-end md:justify-between', size === 'large' ? 'p-6 md:p-7' : 'p-5']}>
+    <div class="max-w-2xl">
+      <h3 class:list={['font-display font-semibold tracking-tight', size === 'large' ? 'text-2xl md:text-[28px]' : 'text-xl']}>
+        {project.title}
+      </h3>
+      <p class="mt-1.5 text-muted-foreground">{project.overlay.outcome}</p>
+    </div>
+    <p class="shrink-0 font-mono text-xs uppercase tracking-[0.1em] text-subtle-foreground">
+      {[project.year, kind].filter(Boolean).join(' · ')}
+      <span class="ml-2 inline-block text-accent-text transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+    </p>
+  </div>
+</a>

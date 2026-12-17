@@ -1,0 +1,64 @@
+---
+import Logo from './logo.svg';
+import ThemeToggle from './ThemeToggle.astro';
+import { site, asset } from '@/lib/site';
+
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => path.startsWith(asset(href));
+---
+
+<header class="sticky top-0 z-40 pt-3 md:pt-4">
+  <div class="container-site">
+    <div
+      class="flex h-16 items-center justify-between gap-3 rounded-full border border-border px-3 pl-4 backdrop-blur-xl"
+      style="background: var(--header-bg)"
+    >
+      <a href={asset('/')} class="flex items-center gap-2.5 rounded-full text-foreground" aria-label={`${site.name}, home`}>
+        <Logo class="size-8" aria-hidden="true" />
+        <span class="hidden font-display text-[17px] font-semibold tracking-tight sm:inline">jdalbpd</span>
+      </a>
+
+      <nav aria-label="Main" class="hidden md:block">
+        <ul class="flex items-center gap-1">
+          {site.nav.map((link) => (
+            <li>
+              <a
+                href={asset(link.href)}
+                aria-current={isCurrent(link.href) ? 'page' : undefined}
+                class="flex min-h-11 items-center rounded-full px-4 text-[15px] text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:bg-card-raised aria-[current=page]:text-foreground"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <ThemeToggle />
+        <a href={`mailto:${site.email}`} class="btn btn-primary hidden sm:inline-flex">Get in touch</a>
+        <details class="group relative md:hidden">
+          <summary
+            class="flex size-11 cursor-pointer list-none items-center justify-center rounded-full border border-border text-foreground [&::-webkit-details-marker]:hidden"
+            aria-label="Menu"
+          >
+            <svg class="size-5 group-open:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+            <svg class="hidden size-5 group-open:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </summary>
+          <div class="absolute right-0 top-14 w-56 rounded-panel border border-border bg-card p-2 shadow-xl">
+            <ul>
+              {site.nav.map((link) => (
+                <li>
+                  <a href={asset(link.href)} class="flex min-h-11 items-center rounded-xl px-4 text-foreground hover:bg-card-raised">{link.label}</a>
+                </li>
+              ))}
+              <li>
+                <a href={`mailto:${site.email}`} class="flex min-h-11 items-center rounded-xl px-4 text-accent-text hover:bg-card-raised">Get in touch</a>
+              </li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</header>

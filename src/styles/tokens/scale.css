@@ -1,0 +1,39 @@
+/*
+ * Sizes, gaps and gradients from the Figma file.
+ * Avoid Tailwind's variable names here (--spacing-*, --radius-*, --text-*):
+ * a :root variable with the same name silently overrides Tailwind's own scale.
+ */
+:root {
+  /* Master size scale */
+  --xs: 4px;
+  --sm: 8px;
+  --sm2: 12px;
+  --base: 14px;
+  --md: 16px;
+  --md2: 20px;
+  --lg: 24px;
+  --lg2: 28px;
+  --xl: 32px;
+  --xl2: 40px;
+  --xxl: 48px;
+  --xxl-1: 56px;
+  --xxl-2: 64px;
+  --full: 999px;
+
+  /* Exact Figma Auto Layout gaps, used as gap-[var(--gap-6)] */
+  --gap-2: 2px;
+  --gap-6: 6px;
+  --gap-10: 10px;
+  --gap-18: 18px;
+  --gap-64: 64px;
+
+  /* Gradients */
+  --bg-gradient: radial-gradient(64.64% 100% at 50% 0%, var(--onyx-900) 46.63%, var(--onyx-950) 100%);
+  --bg-gradient-2: radial-gradient(120% 180% at 100% 0%, var(--onyx-900) 0%, var(--onyx-950) 60%);
+  --card-gradient: radial-gradient(86.51% 139.74% at 0% 0%, var(--onyx-900) 0%, var(--onyx-950) 100%);
+  --hero-name-gradient: linear-gradient(89.44deg, var(--ether-600) -65.88%, var(--onyx-200) 75.12%);
+}
+
+:root {
+  --footer-gradient: radial-gradient(64.64% 100% at 50% 0%, var(--onyx-900) 0%, var(--onyx-950) 100%);
+}

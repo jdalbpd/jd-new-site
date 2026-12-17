@@ -1,0 +1,69 @@
+/*
+ * Semantic tokens. Components only read these names, never a primitive.
+ * Dark is the brand default; light is a full second theme on the same names.
+ * Theme is set on <html data-theme="dark|light"> by the toggle in the header.
+ */
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --background: var(--onyx-950);
+  --foreground: var(--onyx-100);
+  --muted-foreground: var(--onyx-400);
+  --subtle-foreground: var(--onyx-500);
+
+  --card: var(--onyx-900);
+  --card-raised: var(--onyx-800);
+  --border: var(--onyx-800);
+  --border-strong: var(--onyx-700);
+
+  /* Brand accent: fills keep ether-500 in both themes, text uses a readable step */
+  --primary: var(--ether-500);
+  --primary-foreground: var(--onyx-950);
+  --accent-text: var(--ether-500);
+  --accent-tint: var(--ether-500-a3);
+
+  --highlight: var(--core-500);
+  --ring: var(--ether-500);
+
+  /* Placeholder and media stage */
+  --stage: var(--onyx-900);
+  --stage-line: var(--onyx-800);
+
+  --header-bg: rgb(10 11 15 / 0.72);
+  --shadow-card: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 24px 48px -24px rgb(0 0 0 / 0.6);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+
+  --background: var(--onyx-50);
+  --foreground: var(--onyx-950);
+  --muted-foreground: var(--onyx-600);
+  --subtle-foreground: var(--onyx-500);
+
+  --card: #ffffff;
+  --card-raised: var(--onyx-100);
+  --border: var(--onyx-100);
+  --border-strong: var(--onyx-200);
+
+  --primary: var(--ether-500);
+  --primary-foreground: var(--onyx-950);
+  /* ether-500 fails contrast on light grounds; ether-800 passes for small text */
+  --accent-text: var(--ether-800);
+  --accent-tint: var(--ether-100);
+
+  --highlight: var(--core-700);
+  --ring: var(--ether-700);
+
+  --stage: var(--onyx-100);
+  --stage-line: var(--onyx-200);
+
+  --header-bg: rgb(240 241 243 / 0.78);
+  --shadow-card: 0 24px 48px -28px rgb(10 11 15 / 0.25);
+}
+
+:root {
+  --radius: 16px;
+  --radius-lg: 24px;
+}

@@ -1,0 +1,132 @@
+---
+import Base from '@/layouts/Base.astro';
+
+const groups = [
+  {
+    name: 'Surfaces',
+    tokens: [
+      { name: '--background', use: 'Page background' },
+      { name: '--card', use: 'Cards and panels' },
+      { name: '--card-raised', use: 'Hover and active surfaces' },
+      { name: '--stage', use: 'Behind screenshots and placeholders' },
+    ],
+  },
+  {
+    name: 'Text',
+    tokens: [
+      { name: '--foreground', use: 'Headings and body' },
+      { name: '--muted-foreground', use: 'Secondary text' },
+      { name: '--subtle-foreground', use: 'Labels and small print' },
+      { name: '--accent-text', use: 'Links and eyebrows' },
+    ],
+  },
+  {
+    name: 'Brand and state',
+    tokens: [
+      { name: '--primary', use: 'Primary buttons' },
+      { name: '--primary-foreground', use: 'Text on primary' },
+      { name: '--highlight', use: 'Availability dot' },
+      { name: '--ring', use: 'Focus ring' },
+    ],
+  },
+  {
+    name: 'Lines',
+    tokens: [
+      { name: '--border', use: 'Default borders' },
+      { name: '--border-strong', use: 'Hover borders, frames' },
+    ],
+  },
+];
+
+const type = [
+  { role: 'Display', family: 'Bricolage Grotesque', sample: 'Systems before screens', cls: 'font-display text-4xl font-semibold tracking-tight' },
+  { role: 'Body', family: 'DM Sans', sample: 'Readable at length, neutral in tone.', cls: 'font-sans text-lg' },
+  { role: 'Labels', family: 'JetBrains Mono', sample: 'SELECTED WORK · 2026', cls: 'font-mono text-sm tracking-[0.12em]' },
+];
+---
+
+<Base title="System" description="The design tokens behind jdalbpd.me: primitives, semantic tokens and two themes on the same names.">
+  <section class="container-site pt-16 md:pt-24">
+    <p class="eyebrow">System</p>
+    <h1 class="mt-4 max-w-4xl font-display text-[44px] font-semibold leading-[1.02] tracking-tight md:text-7xl">
+      This site is built with tokens.
+    </h1>
+    <p class="mt-6 max-w-2xl text-xl text-muted-foreground">
+      Every color, radius and type style is a named decision. Components read semantic names only. The light and dark themes are two sets of values behind the same names.
+    </p>
+    <p class="mt-4 max-w-2xl text-muted-foreground">
+      Use the switch in the header: the values below update live.
+    </p>
+  </section>
+
+  <section class="container-site mt-16">
+    <div class="grid gap-3 rounded-panel border border-border bg-card p-6 font-mono text-sm md:grid-cols-3 md:p-8">
+      <div>
+        <p class="text-subtle-foreground">Primitive</p>
+        <p class="mt-2 text-foreground">--ether-500: #00DAFF</p>
+      </div>
+      <div>
+        <p class="text-subtle-foreground">Semantic</p>
+        <p class="mt-2 text-foreground">--primary: var(--ether-500)</p>
+      </div>
+      <div>
+        <p class="text-subtle-foreground">Component</p>
+        <p class="mt-2 text-foreground">.btn-primary → var(--primary)</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-site mt-16 space-y-14">
+    {groups.map((g) => (
+      <div>
+        <h2 class="font-display text-2xl font-semibold">{g.name}</h2>
+        <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {g.tokens.map((t) => (
+            <li class="overflow-hidden rounded-card border border-border bg-card">
+              <div class="h-20 border-b border-border" style={`background: var(${t.name})`}></div>
+              <div class="p-4">
+                <p class="font-mono text-sm">{t.name}</p>
+                <p class="mt-1 text-sm text-muted-foreground">{t.use}</p>
+                <p class="mt-2 font-mono text-xs text-subtle-foreground" data-token-value={t.name}>…</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </section>
+
+  <section class="container-site mt-20">
+    <h2 class="font-display text-2xl font-semibold">Type</h2>
+    <ul class="mt-6 divide-y divide-border rounded-panel border border-border bg-card">
+      {type.map((t) => (
+        <li class="grid gap-3 p-6 md:grid-cols-[180px_1fr] md:items-center">
+          <div>
+            <p class="font-medium">{t.role}</p>
+            <p class="text-sm text-muted-foreground">{t.family}</p>
+          </div>
+          <p class={t.cls}>{t.sample}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="container-site mt-20">
+    <h2 class="font-display text-2xl font-semibold">Stack</h2>
+    <p class="mt-3 max-w-2xl text-muted-foreground">
+      Astro and Tailwind CSS v4. Case studies are Markdown files in a separate repository, read at build time as a content collection, so the writing has one home.
+    </p>
+  </section>
+</Base>
+
+<script>
+  // Show the resolved value of each token in the current theme
+  function fill() {
+    const styles = getComputedStyle(document.documentElement);
+    document.querySelectorAll<HTMLElement>('[data-token-value]').forEach((el) => {
+      el.textContent = styles.getPropertyValue(el.dataset.tokenValue!).trim().toUpperCase() || '—';
+    });
+  }
+  fill();
+  document.addEventListener('themechange', () => requestAnimationFrame(fill));
+</script>

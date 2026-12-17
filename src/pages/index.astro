@@ -1,0 +1,179 @@
+---
+import Base from '@/layouts/Base.astro';
+import Marquee from '@/components/Marquee.astro';
+import ProjectCard from '@/components/ProjectCard.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import { getFeatured } from '@/lib/projects';
+import { site, asset } from '@/lib/site';
+import { steps, tools } from '@/data/content';
+
+const featured = await getFeatured();
+
+const facts = [
+  { label: 'Role', value: 'Senior Product Designer' },
+  { label: 'Based in', value: 'Rome, works remote' },
+  { label: 'Focus', value: 'Design systems, fintech, regulated products' },
+  { label: 'Availability', value: 'Open to new roles', live: true },
+];
+
+// Measured results only (ItalyCasa case study)
+const proof = [
+  { value: '116 → 40', label: 'color tokens in the ItalyCasa Figma kit' },
+  { value: '2 → 1', label: 'token chain shared by Figma and code' },
+  { value: '25+', label: 'design decisions recorded as ADRs' },
+];
+---
+
+<Base>
+  <!-- Hero -->
+  <section class="container-site pt-16 md:pt-24">
+    <p class="chip h-auto gap-2 py-1" data-reveal>
+      <span class="size-2 rounded-full bg-highlight" aria-hidden="true"></span>
+      {site.availability}
+    </p>
+    <h1
+      class="mt-6 font-display text-[clamp(56px,12.5vw,168px)] font-bold leading-[0.9] tracking-[-0.045em]"
+      data-reveal
+    >
+      JD Albarrán
+    </h1>
+    <p class="mt-6 max-w-2xl text-xl leading-snug md:text-2xl" data-reveal>
+      <span class="font-semibold">I design complex B2B and fintech products.</span>{' '}
+      <span class="text-muted-foreground">I also build the design systems that keep them consistent when teams and AI agents ship fast.</span>
+    </p>
+    <div class="mt-8 flex flex-wrap gap-3" data-reveal>
+      <a href="#work" class="btn btn-primary">See selected work</a>
+      <a href={asset('/about/')} class="btn btn-ghost">About me</a>
+    </div>
+  </section>
+
+  <div class="mt-14 md:mt-20">
+    <Marquee />
+  </div>
+
+  <section class="container-site mt-12">
+    <dl class="grid grid-cols-2 gap-6 border-t border-border pt-8 md:grid-cols-4">
+      {facts.map((f) => (
+        <div>
+          <dt class="font-mono text-[11px] uppercase tracking-[0.12em] text-subtle-foreground">{f.label}</dt>
+          <dd class="mt-2 flex items-center gap-2 font-medium">
+            {f.live && <span class="size-2 rounded-full bg-highlight" aria-hidden="true"></span>}
+            {f.value}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <!-- Selected work -->
+  <section id="work" class="container-site mt-32 scroll-mt-28">
+    <SectionHeading
+      eyebrow="Selected work"
+      title="Products with rules, states and real stakes."
+      intro="Client work and concept projects in proptech, digital identity and personal finance. Each one starts with a business problem and ends with a system the team can keep using."
+    />
+
+    <ul class="mx-auto mt-12 grid max-w-4xl grid-cols-3 gap-2 sm:gap-4" data-reveal>
+      {proof.map((p) => (
+        <li class="rounded-card border border-border bg-card p-3 text-center sm:p-5">
+          <p class="font-display text-xl font-semibold tracking-tight text-accent-text sm:text-3xl">{p.value}</p>
+          <p class="mt-1 text-xs text-muted-foreground sm:text-sm">{p.label}</p>
+        </li>
+      ))}
+    </ul>
+
+    <div class="mt-14 space-y-8">
+      {featured.map((project) => <ProjectCard project={project} />)}
+    </div>
+
+    <div class="mt-10 text-center">
+      <a href={asset('/work/')} class="btn btn-ghost">See all work</a>
+    </div>
+  </section>
+
+  <!-- Approach teaser -->
+  <section class="container-site mt-32">
+    <div class="grid gap-10 md:grid-cols-[1fr_1.3fr] md:gap-16">
+      <SectionHeading eyebrow="How I work" title="Systems before screens." align="left">
+        <p class="mt-4 text-lg text-muted-foreground">
+          I treat the design system as part of the product. It is how a small team keeps shipping without the interface drifting apart.
+        </p>
+        <a href={asset('/approach/')} class="mt-6 inline-flex items-center gap-2 font-medium text-accent-text hover:underline">
+          Read about my approach <span aria-hidden="true">→</span>
+        </a>
+      </SectionHeading>
+      <ol class="divide-y divide-border rounded-panel border border-border bg-card" data-reveal>
+        {steps.map((s) => (
+          <li class="flex gap-5 p-6">
+            <span class="font-mono text-sm text-accent-text">{s.n}</span>
+            <div>
+              <p class="font-display text-lg font-semibold">{s.title}</p>
+              <p class="mt-1 text-muted-foreground">{s.short}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- System strip -->
+  <section class="container-site mt-20">
+    <a
+      href={asset('/system/')}
+      class="group flex flex-col gap-6 rounded-panel border border-border bg-card p-6 transition-colors hover:border-border-strong md:flex-row md:items-center md:justify-between md:p-8"
+      data-reveal
+    >
+      <div>
+        <p class="eyebrow">This site</p>
+        <p class="mt-2 font-display text-xl font-semibold md:text-2xl">This site runs on named design tokens.</p>
+        <p class="mt-1 text-muted-foreground">Switch the theme and every color changes from one place.</p>
+      </div>
+      <div class="flex items-center gap-4">
+        <div class="flex -space-x-2" aria-hidden="true">
+          <span class="size-9 rounded-full border-2 border-card" style="background: var(--background)"></span>
+          <span class="size-9 rounded-full border-2 border-card" style="background: var(--card-raised)"></span>
+          <span class="size-9 rounded-full border-2 border-card" style="background: var(--primary)"></span>
+          <span class="size-9 rounded-full border-2 border-card" style="background: var(--highlight)"></span>
+          <span class="size-9 rounded-full border-2 border-card" style="background: var(--foreground)"></span>
+        </div>
+        <span class="font-medium text-accent-text">See the system <span class="inline-block transition-transform group-hover:translate-x-1" aria-hidden="true">→</span></span>
+      </div>
+    </a>
+  </section>
+
+  <!-- About teaser -->
+  <section class="container-site mt-32">
+    <div class="grid gap-10 md:grid-cols-2 md:gap-16">
+      <SectionHeading eyebrow="About" title="I like products where a wrong state costs money or trust." align="left" />
+      <div class="space-y-5 text-lg text-muted-foreground" data-reveal>
+        <p>
+          I’m a Senior Product Designer from Venezuela, based in Rome. I work on B2B and fintech products, usually where permissions, rules and data quality decide whether the product works.
+        </p>
+        <p>
+          I design in Figma and I’m at home in the codebase. On my current client project I own the design system end to end, from Figma variables to the tokens in the repo.
+        </p>
+        <ul class="flex flex-wrap gap-2 pt-2">
+          {tools.map((t) => <li class="chip">{t}</li>)}
+        </ul>
+        <a href={asset('/about/')} class="inline-flex items-center gap-2 font-medium text-accent-text hover:underline">
+          More about me <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="container-site mt-32">
+    <div class="rounded-panel border border-border bg-card px-6 py-14 text-center md:py-20" data-reveal>
+      <p class="eyebrow">Contact</p>
+      <h2 class="mx-auto mt-4 max-w-2xl font-display text-[34px] font-semibold leading-[1.08] tracking-tight md:text-5xl">
+        Hiring for a complex product? I’d like to hear about it.
+      </h2>
+      <p class="mx-auto mt-4 max-w-xl text-lg text-muted-foreground">Email is the fastest way to reach me. LinkedIn works too.</p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <a href={`mailto:${site.email}`} class="btn btn-primary">{site.email}</a>
+        <a href={site.social[0].href} class="btn btn-ghost" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+</Base>
