@@ -8,12 +8,13 @@ interface Props {
   sections: GallerySection[];
 }
 const { sections } = Astro.props;
-const cols = (n: number) => (n >= 3 ? 'md:grid-cols-3' : n === 2 ? 'md:grid-cols-2' : '');
+const cols = (n: number) => (n >= 3 ? 'md:grid-cols-3' : n === 2 ? 'md:grid-cols-2' : 'md:grid-cols-1');
 ---
 
 <div class="space-y-20">
   {sections.map((section) => {
-    const phones = section.items.every((i) => i.kind === 'image' && i.frame === 'phone');
+    const phones = section.items.some((i) => i.kind === 'image' && i.frame === 'phone');
+    const n = section.columns ?? Math.min(section.items.length, 3);
     return (
       <section data-reveal>
         <div class="grid gap-4 md:grid-cols-[1fr_1.4fr] md:gap-12">
@@ -21,7 +22,7 @@ const cols = (n: number) => (n >= 3 ? 'md:grid-cols-3' : n === 2 ? 'md:grid-cols
           <p class="text-lg text-muted-foreground">{section.text}</p>
         </div>
         <div class="mt-8 rounded-panel border border-border bg-card p-5 md:p-10">
-          <div class:list={['grid items-start gap-6 md:gap-8', cols(section.items.length), phones && 'mx-auto max-w-4xl']}>
+          <div class:list={['grid items-start gap-6 md:gap-8', cols(n), phones && 'mx-auto max-w-4xl']}>
             {section.items.map((item) => (
               <figure class={phones ? 'mx-auto w-full max-w-[300px]' : ''}>
                 {item.kind === 'image' ? (

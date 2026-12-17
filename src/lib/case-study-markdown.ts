@@ -64,6 +64,8 @@ export const caseStudySections: Plugin = {
             !(isElement(node, 'p') && subtitle && normalize(textOf(node)) === subtitle) &&
             // A lone "Concept project" line under the title repeats the page meta
             !(isElement(node, 'p') && normalize(textOf(node)) === 'concept project') &&
+            // Short "Role · Concept Project" bylines also repeat the meta row
+            !(isElement(node, 'p') && textOf(node).length < 80 && /concept project$/i.test(textOf(node).trim().replace(/\.$/, ''))) &&
             // The "Year: … Role: …" block repeats the page meta row
             !(isElement(node, 'p') && /^year:/i.test(textOf(node).trim())),
         )

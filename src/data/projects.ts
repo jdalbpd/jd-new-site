@@ -21,12 +21,15 @@ export type Media =
 export type Cover =
   | { kind: 'image'; src: string; alt: string }
   | { kind: 'screens'; frame: 'phone' | 'screen'; tone: 'ink' | 'paper'; items: { src: string; alt: string }[] }
+  | { kind: 'shot'; src: string; alt: string; tone: string }
   | { kind: 'placeholder'; label: string };
 
 export type GallerySection = {
   title: string;
   text: string;
   items: Media[];
+  /** Max columns on desktop; defaults to one per item, up to 3 */
+  columns?: 1 | 2 | 3;
 };
 
 export type ProjectOverlay = {
@@ -56,17 +59,30 @@ export const projects: Record<string, ProjectOverlay> = {
   '01-ItalyCasa': {
     featured: 1,
     outcome: 'Merged two conflicting token systems into one chain. Color tokens went from 116 to 40.',
-    cover: { kind: 'placeholder', label: 'ItalyCasa: listing wizard and token chain' },
+    cover: { kind: 'shot', src: '/images/italycasa/dashboard-active.png', alt: 'ItalyCasa agency dashboard, active state', tone: '#0d2a4d' },
     gallery: [
+      {
+        title: 'One frame for every wizard step',
+        text: 'WizardChrome wraps every step of the listing wizard: logo, save draft, progress, back and next. Each step only holds its own fields, so small differences between steps cannot creep in. The same component adapts from desktop to tablet to mobile.',
+        columns: 1,
+        items: [
+          { kind: 'image', src: '/images/italycasa/wizard-chrome.png', alt: 'WizardChrome at desktop, tablet and mobile widths: top bar with save draft, six-step progress, back and next', frame: 'plain', caption: 'WizardChrome at three breakpoints' },
+        ],
+      },
+      {
+        title: 'A dashboard split by state and by role',
+        text: 'Panoramica has a New state, with a setup checklist and one clear first action, and an Active state ordered by activity. The same screen also changes by role: an agent does not see team management or the plan.',
+        columns: 2,
+        items: [
+          { kind: 'image', src: '/images/italycasa/dashboard-new.png', alt: 'New agency: setup checklist at 20%, empty states for listings, visits and messages', frame: 'screen', caption: 'New agency: setup first' },
+          { kind: 'image', src: '/images/italycasa/dashboard-active.png', alt: 'Active agency: key figures, visits chart, recent messages, items to fix and team activity', frame: 'screen', caption: 'Active agency: activity first' },
+        ],
+      },
       {
         title: 'One token chain for Figma, code and agents',
         text: 'Primitives feed brand roles, brand roles feed semantic tokens, and every shadcn variable points to a semantic token. A brand change is one edit.',
+        columns: 2,
         items: [ph('Diagram: primitive → brand → semantic → component'), ph('Figma variables panel, 40 base tokens')],
-      },
-      {
-        title: 'A wizard routed by who publishes',
-        text: 'One opening question replaces “Simple or Complete”. A private owner gets six steps, an agency gets seven, and every step shares the same frame.',
-        items: [ph('Wizard: “Chi pubblica questo annuncio?”', '9 / 16'), ph('Wizard step with WizardChrome', '9 / 16'), ph('Agency-only fields', '9 / 16')],
       },
     ],
   },
@@ -142,26 +158,67 @@ export const projects: Record<string, ProjectOverlay> = {
   '04-turismo-roma': {
     featured: 4,
     outcome: 'A state model that keeps system failures apart from verification results.',
-    cover: { kind: 'placeholder', label: 'Turismo Roma: operator verification flow' },
+    cover: { kind: 'shot', src: '/images/turismo-roma/dashboard.png', alt: 'Agency panel listing verified tour guides grouped by status', tone: '#0b4fa8' },
     gallery: [
       {
-        title: 'Two axes, not one status',
-        text: 'One axis says whether the system could check. The other says what the check found. An outage never looks like a rejection.',
-        items: [ph('State model diagram'), ph('Verification screen with graduated access')],
+        title: 'Every result has its own group',
+        text: 'The agency panel groups guides by what the check found: no match, revoked, suspended, expired, valid. A failed lookup sits apart, as pending, so an outage never reads as a rejection.',
+        columns: 1,
+        items: [
+          { kind: 'image', src: '/images/turismo-roma/dashboard.png', alt: 'Guides grouped as no match, revoked, suspended, expired, valid and pending, with quota bars', frame: 'screen', caption: 'Agency panel, all statuses' },
+        ],
+      },
+      {
+        title: 'Detail that shows its source',
+        text: 'Each guide card gives the date of the last check, the remaining quota and where the data came from. Filters keep the colors of the groups, so a status reads the same everywhere.',
+        columns: 2,
+        items: [
+          { kind: 'image', src: '/images/turismo-roma/details.png', alt: 'Three guide cards: valid with 50 of 200 quota, expired 12 days ago, and no match', frame: 'screen', caption: 'Guide detail in three states' },
+          { kind: 'image', src: '/images/turismo-roma/filtered.png', alt: 'Panel filtered to valid guides only', frame: 'screen', caption: 'Filtered to valid guides' },
+        ],
       },
     ],
   },
   '02-ItalyCasa-caricamento-massivo': {
     outcome: 'Found eight listing fields shown in the UI but dropped on publish.',
-    cover: { kind: 'placeholder', label: 'Bulk upload: result screen with partial failures' },
+    cover: { kind: 'shot', src: '/images/italycasa/bulk-table.png', alt: 'Bulk upload review table with one status per listing', tone: '#0d2a4d' },
   },
   '05-MyINPS': {
     outcome: 'Payment status and required actions moved to the top of the page.',
     cover: { kind: 'placeholder', label: 'MyINPS Bacheca: new home layout' },
   },
   '06-Targhino': {
+    featured: 5,
     outcome: 'Keeps every check the law requires and removes the friction it does not.',
-    cover: { kind: 'placeholder', label: 'Targhino: registration flow' },
+    cover: {
+      kind: 'screens',
+      frame: 'phone',
+      tone: 'ink',
+      items: [
+        { src: '/images/targhino/action.png', alt: 'First question: what do you need to do today?' },
+        { src: '/images/targhino/citizenship.png', alt: 'Citizenship step that decides the documents required' },
+        { src: '/images/targhino/status-expired.png', alt: 'Status view with an expired insurance warning' },
+      ],
+    },
+    gallery: [
+      {
+        title: 'A conditional tree, not one flat form',
+        text: 'The flow starts from what the person needs today. Later answers decide what comes next: an adult EU citizen never sees the guardian step, and a non-EU applicant picks one document out of three, not all three.',
+        items: [
+          { kind: 'image', src: '/images/targhino/action.png', alt: 'Action selection: request a new tag, or transfer or cancel an existing one', frame: 'phone', caption: 'What do you need today?' },
+          { kind: 'image', src: '/images/targhino/citizenship.png', alt: 'Step 2 of 8: EU or non-EU citizenship', frame: 'phone', caption: 'Citizenship decides the documents' },
+          { kind: 'image', src: '/images/targhino/payment.png', alt: 'Payment check in progress through pagoPA', frame: 'plain', caption: 'Payment inside the same flow' },
+        ],
+      },
+      {
+        title: 'Status as a living view',
+        text: 'The real procedure ends at pickup. The status view keeps going: it shows the tag and the insurance separately, and warns before the insurance lapses, because the risk of a fine does not end with the application.',
+        items: [
+          { kind: 'image', src: '/images/targhino/status-approved.png', alt: 'Tag approved, insurance valid until September 2026', frame: 'phone', caption: 'Approved, insurance valid' },
+          { kind: 'image', src: '/images/targhino/status-expired.png', alt: 'Tag active, insurance expired, with the fine range and a renew button', frame: 'phone', caption: 'Insurance expired: risk and next step' },
+        ],
+      },
+    ],
   },
   '08-soloist': {
     outcome: 'A conversational first check of the regime forfettario for freelancers.',

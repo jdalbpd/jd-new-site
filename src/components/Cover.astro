@@ -22,6 +22,19 @@ const { cover, eager = false } = Astro.props;
   />
 )}
 
+{cover.kind === 'shot' && (
+  <div class="relative flex aspect-[2/1] justify-center overflow-hidden px-[8%] pt-[5%]" style={`background:${cover.tone}`}>
+    <div
+      class="pointer-events-none absolute inset-0"
+      style="background: radial-gradient(70% 90% at 50% 0%, rgb(255 255 255 / 0.16), transparent 70%)"
+      aria-hidden="true"
+    ></div>
+    <div class="relative w-full max-w-[1000px]">
+      <Device src={cover.src} alt={cover.alt} frame="screen" eager={eager} />
+    </div>
+  </div>
+)}
+
 {cover.kind === 'placeholder' && <Placeholder label={cover.label} ratio="2 / 1" class="rounded-none border-0" />}
 
 {cover.kind === 'screens' && (

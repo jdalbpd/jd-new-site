@@ -42,7 +42,7 @@ The theme is set on `<html data-theme>` before paint (inline script in `src/layo
 
 ## Images
 
-Real screens come from Figma: NEXIA (mobile prototypes) and Intérprete di Busta Paga.
+Real screens come from Figma: ItalyCasa (dashboard, wizard frame, bulk upload), NEXIA, Intérprete di Busta Paga, Turismo Roma and Targhino.
 Every other visual is a labelled placeholder. To replace one:
 
 1. Put the file in `public/images/<project>/`
@@ -50,7 +50,8 @@ Every other visual is a labelled placeholder. To replace one:
 
 ## To do before launch
 
-- [ ] Real images for ItalyCasa, Turismo Roma, MyINPS, Targhino, Soloist, TraceQ, bulk upload
+- [ ] Real images for MyINPS, Soloist, TraceQ
+- [ ] ItalyCasa: token chain diagram and Figma variables panel (still placeholders)
 - [ ] About: portrait and earlier roles from the CV
 - [ ] Add frontmatter to `07-interprete-busta-paga` in `cases-studies` (today the site uses a fallback in `projects.ts`)
 - [ ] Italian version (EN/IT switch, as on the old site)
